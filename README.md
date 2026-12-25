@@ -15,6 +15,7 @@ Run it: `npm start` (port 4002; `API_URL` points to the API, by default http://l
 | `name` | string | Plain text, not HTML |
 | `priceMinor` | integer | The price in 1/100 of the currency: 12900 is 129.00 |
 | `currency` | `SEK` or `DKK` | |
+| `inStock` | boolean | `true` if the product can be bought now, `false` if it is out of stock |
 
 Each repo declares this shape itself (`Product` in `src/`) and tests only its own side. So a change
 made in one repo only can pass both repos' CI and still break the page. That is deliberate: it is

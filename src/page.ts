@@ -8,5 +8,5 @@ export function formatPrice(product: Product): string {
 }
 
 export function productPage(product: Product): string {
-  return `<h1>${escapeHtml(product.name)}</h1><p>${formatPrice(product)}</p>`;
+  return `<h1>${escapeHtml(product.name)}</h1><p>${formatPrice(product)}</p><p>${product.inStock ? 'In stock' : 'Out of stock'}</p>`;
 }
