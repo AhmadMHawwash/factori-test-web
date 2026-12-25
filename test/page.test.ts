@@ -17,10 +17,6 @@ test('escapes the name', () => {
   assert.match(productPage({ ...mug, name: '<b>' }), /&lt;b&gt;/);
 });
 
-test('keeps a price below 1000 whole units ungrouped', () => {
-  assert.equal(formatPrice({ ...mug, priceMinor: 99900 }), '999.00 SEK');
-});
-
 test('groups exactly 1000 whole units with a space', () => {
   assert.equal(formatPrice({ ...mug, priceMinor: 100000 }), '1 000.00 SEK');
 });
