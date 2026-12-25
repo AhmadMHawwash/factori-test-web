@@ -16,3 +16,22 @@ test('shows the name and the price on the page', () => {
 test('escapes the name', () => {
   assert.match(productPage({ ...mug, name: '<b>' }), /&lt;b&gt;/);
 });
+
+test('groups exactly 1000 whole units with a space', () => {
+  assert.equal(formatPrice({ ...mug, priceMinor: 100000 }), '1 000.00 SEK');
+});
+
+test('groups a price in the millions in threes', () => {
+  assert.equal(formatPrice({ ...mug, priceMinor: 123456700 }), '1 234 567.00 SEK');
+});
+
+test('groups a DKK price the same way', () => {
+  assert.equal(formatPrice({ ...mug, priceMinor: 249500, currency: 'DKK' }), '2 495.00 DKK');
+});
+
+test('shows the grouped price on the page', () => {
+  assert.equal(
+    productPage({ ...mug, priceMinor: 100000 }),
+    '<h1>Coffee mug</h1><p>1 000.00 SEK</p>',
+  );
+});
