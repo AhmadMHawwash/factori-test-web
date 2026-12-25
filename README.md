@@ -3,8 +3,6 @@
 A tiny product page, fed by factori-test-api. A throwaway repo with made-up data, used only to test factori together with
 factori-test-api. Nothing real depends on it.
 
-The page shows the product name, its price, and below the price whether it is in stock ("In stock" or "Out of stock").
-
 Run it: `npm start` (port 4002; `API_URL` points to the API, by default http://localhost:4001).
 
 ## The contract between the two repos
