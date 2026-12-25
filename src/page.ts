@@ -5,7 +5,7 @@ const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (char) => escapes[c
 
 export function formatPrice(product: Product): string {
   const fixed = (product.priceMinor / 100).toFixed(2);
-  return `${fixed.replace(/\B(?=(\d{3})+\.)/g, ' ')} ${product.currency}`;
+  return `${fixed.replace(/\B(?=(\d{4})+\.)/g, ' ')} ${product.currency}`;
 }
 
 export function productPage(product: Product): string {
