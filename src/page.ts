@@ -8,7 +8,9 @@ export function formatPrice(product: Product): string {
 }
 
 export function productPage(product: Product): string {
-  return `<h1>${escapeHtml(product.name)}</h1><p>${formatPrice(product)}</p>`;
+  const { description } = product;
+  const descriptionMarkup = description?.trim() ? `<p>${escapeHtml(description)}</p>` : '';
+  return `<h1>${escapeHtml(product.name)}</h1><p>${formatPrice(product)}</p>${descriptionMarkup}`;
 }
 
 const notFound = 'Not found';
