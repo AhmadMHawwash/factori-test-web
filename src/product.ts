@@ -4,6 +4,7 @@ export type Product = {
   name: string;
   priceMinor: number;
   currency: 'SEK' | 'DKK';
+  description?: string | null;
 };
 
 export async function fetchProduct(apiUrl: string, id: string): Promise<Product | undefined> {
