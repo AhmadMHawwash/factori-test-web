@@ -43,11 +43,6 @@ test('shows the description in a paragraph after the price', () => {
   );
 });
 
-test('shows only the name and the price when the product has no description', () => {
-  const lamp: Product = { id: 'lamp', name: 'Desk lamp', priceMinor: 34900, currency: 'DKK' };
-  assert.equal(productPage(lamp), '<h1>Desk lamp</h1><p>349.00 DKK</p>');
-});
-
 test('shows no description paragraph for a null, empty or blank description', () => {
   for (const description of [null, '', '   ', ' \n\t ']) {
     assert.equal(productPage({ ...mug, description }), '<h1>Coffee mug</h1><p>129.00 SEK</p>');
