@@ -10,3 +10,17 @@ export function formatPrice(product: Product): string {
 export function productPage(product: Product): string {
   return `<h1>${escapeHtml(product.name)}</h1><p>${formatPrice(product)}</p>`;
 }
+
+const notFound = 'Not found';
+
+function htmlDocument(title: string, body: string): string {
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head><body>${body}</body></html>`;
+}
+
+export function productDocument(product: Product): string {
+  return htmlDocument(product.name, productPage(product));
+}
+
+export function notFoundDocument(): string {
+  return htmlDocument(notFound, `<h1>${notFound}</h1>`);
+}
