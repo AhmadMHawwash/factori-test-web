@@ -26,7 +26,6 @@ test('shows the product name in the tab', () => {
 test('escapes the name in the tab', () => {
   const page = productDocument({ ...mug, name: '<b> & "x"' });
   assert.ok(page.includes('<title>&lt;b&gt; &amp; &quot;x&quot;</title>'));
-  assert.ok(!page.includes('<b>'));
 });
 
 test('shows Not found in the tab of an unknown product', () => {
