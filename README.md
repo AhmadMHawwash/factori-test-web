@@ -24,3 +24,5 @@ what factori's check across repos has to catch.
 
 `npm ci`, then `npm run lint`, `npm run types` and `npm test`. CI runs the same three on every pull
 request, as `lint`, `types` and `test`. Needs Node 22.18 or newer.
+
+A line to try the yes before a pull request.
